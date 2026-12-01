@@ -19,7 +19,8 @@ jobs:
           node-version: 22
       - name: Check that index.html exists
         run: test -f index.html
-     
+      - name: Check that the page has a title
+        run: grep -qi "<title" index.html
       - name: Check the HTML for mistakes
         run: npx --yes html-validate index.html
 
