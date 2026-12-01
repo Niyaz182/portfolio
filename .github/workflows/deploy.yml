@@ -23,6 +23,21 @@ jobs:
         run: grep -qi "<title" index.html
       - name: Check the HTML for mistakes
         run: npx --yes html-validate index.html
+      - name: Check that files used by index.html exist
+        run: |
+          missing=0
+          for f in $(grep -oE '(src|href)="[^"#:]+"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
+            if [ ! -e "$f" ]; then
+              echo "MISSING FILE: $f"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Check that menu links point to real sections
+        run: |
+          for id in $(grep -oE 'href="#[A-Za-z0-9_-]+"' index.html | sed -E 's/href="#//; s/"$//' | sort -u); do
+            grep -q "id=\"$id\"" index.html || { echo "No section with id=$id"; exit 1; }
+          done
 
   deploy:
     needs: check
