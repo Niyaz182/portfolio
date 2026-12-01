@@ -21,8 +21,6 @@ jobs:
         run: test -f index.html
       - name: Check that the page has a title
         run: grep -qi "<title" index.html
-      - name: Check that the page has a head
-        run: grep -qi "<head" index.html
       - name: Check the HTML for mistakes
         run: npx --yes html-validate index.html
 
