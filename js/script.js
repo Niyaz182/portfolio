@@ -30,6 +30,7 @@ function typeEffect() {
                 roleIndex = 0;
             }
         }
+        // jjjj
     }
     setTimeout(typeEffect, deleting ? 60 : 120);
 }
